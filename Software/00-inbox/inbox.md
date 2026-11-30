@@ -100,3 +100,4 @@ Nas notas desta trilha, incluir a seção **Quando usar / quando não usar / sin
 - [ ] [[MCP - Model Context Protocol]] — transporte: desligamento de alguém (stdio = token espalhado em N máquinas, revogar um a um; HTTP + OAuth via SSO = conta desativada corta o acesso) e o que o log do Jira mostra no stdio (dono do token, não se foi humano ou agente)
 - [x] [[B-tree]] — o `ORDER BY` sai de graça: a caminhada nas folhas já entrega na ordem, então o `Sort` some do plano (hash: `Seq Scan` + `Filter` + `Sort`)
 - [x] [[teste de unidade]] — relógio (`new Date()`) também é dependência externa: o que muda na regra pra que o teste de "expirado" não quebre sozinho com o tempo
+- [ ] [[Configuração por ambiente]] — rotação de segredo: em que ordem criar a versão nova, subir revisão nova e revogar a antiga, e o que quebra se revogar antes

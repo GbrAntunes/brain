@@ -61,7 +61,7 @@ Exemplo: MCP de Slack com o **seu user token**, leitura e escrita em tudo, `sear
 ### Do lado do autor
 **Cada chamada de tool é uma requisição vinda da internet**: quem chama pode estar sob injection. O `inputSchema` orienta o modelo; não protege a regra de negócio. E na saída, se a tool devolve campos escritos por usuários da aplicação, **o seu servidor é a porta de entrada** da injection.
 
-Uma tool `run_query(sql)` protegida por regex que bloqueia `DELETE` cai na mesma fragilidade do escapar: `DeLeTe`, `WITH x AS (DELETE ... RETURNING *) SELECT ...`. E nem `SELECT` é inofensivo: `SELECT * FROM users` traz dado pessoal para o contexto, `pg_sleep` e cross join derrubam o banco. A defesa:
+Uma tool `run_query(sql)` protegida por lista de bloqueio cai na mesma fragilidade do escapar: uma regex que bloqueia `DELETE` deixa passar `delete` e `DeLeTe`; trocar por "só aceita o que começa com `SELECT`" deixa passar `WITH x AS (DELETE ... RETURNING *) SELECT * FROM x`. E nem `SELECT` é inofensivo: `SELECT * FROM users` traz dado pessoal para o contexto, `pg_sleep` e cross join derrubam o banco. A defesa:
 - **credencial**: usuário com `SELECT` só nas tabelas/views necessárias + `statement_timeout`;
 - **tool específica** (`get_order(id)`) no lugar de SQL livre: `run_query` é o `curl` do banco, flexibilidade máxima e estrago máximo;
 - **saída mínima**: só os campos que a tarefa precisa.

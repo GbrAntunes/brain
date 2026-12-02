@@ -8,7 +8,7 @@ Essa vulnerabilidade explora o mecanismo padrão do navegador, que anexa automat
 
 ### Como se proteger
 #### Tokens Anti-CSRF
-O servidor gera um token único, secreto e temporário para a sessão do usuário. Em cada requisição que altere dados, esse token é enviado e validado. Como o site do atacante não tem acesso a esse token (pois fica armazenado na página, num campo oculto ou meta-tag), o servidor, ao comparar o token enviado e o token configurado, rejeita a requisição.
+O servidor gera um token único, secreto e temporário para a sessão do usuário. Em cada requisição que altere dados, esse token é enviado e validado. O cookie o navegador anexa sozinho, sem ninguém precisar lê-lo; o token, o atacante teria que **ler** para enviar. E ler não dá: pela **Same-Origin Policy**, comportamento padrão de todo navegador, um script de `promo-gratis.com` até faz o `fetch` à página do banco, mas não lê a resposta — só lê quem tem a mesma origem (protocolo + domínio + porta). Sem o token, o servidor compara com o da sessão e rejeita a requisição.
 #### Atributo SameSite
 Configuração dos cookies de sesão `SameSite=Strict` ou `SameSite=Lax` impede que o navegador envie o cookie em requisições que partem de sites de terceiros, que é justamente a mecânica do CSRF
 
@@ -30,12 +30,13 @@ IDs aleatórios - como o UUID - não deixam essa sugestão para o atacante.
 # Broken Access Control
 Top #1 no ranking OWASP TOP 10, o BAC acontece quando as permissões dos usuários não estão bem definidas. É como permitir que um paciente acesse qualquer setor de um hospital sem que os seguranças o impeçam. Como exemplos, podemos citar:
 - Acesso direto a URLs restritos como `/admin/dashboard`
-- Alterar dados que não seriam permitidos como um user alterando a própria role
+- Alterar dados que não seriam permitidos como um user alterando a própria role (*mass assignment*)
 - Interface que esconde links devido a permissão do usuário mas o servidor não valida aquela ação
 ### Como se proteger
 #### Validação no servidor
 - O backend deve validar todas as requisições, ainda que o front tenha "escondido a opção"
 - Além disso, podemos também trabalhar com princípios de menor privilégio, ou seja, fornecer acessos diante da necessidade da aplicação, e não o contrário, bloqueando a medida em que a aplicação vive. Usar allowlist e não blocklist.
+- **Mass assignment**: passar o `req.body` direto para o update (`data: req.body`) deixa o usuário alterar campos que o front nem mostra, como a própria `role`. Para evitar, validar os dados da request contra uma **allowlist**: só os campos que queremos permitir alterar são usados; os demais são descartados e nunca chegam ao banco. Uma blocklist (`delete req.body.role`) falha quando surge uma coluna nova.
 - Utilizar modelos maduros de autenticação como o RBAC (role-based access control) ou o ABAC (attribute-based access control) que definem grupos de permissões e esses grupos são atribuidos aos usuários.
 - Ter rotinas de testes de segurança como SAST, DAST e Pentest na aplicação.
 
@@ -45,12 +46,17 @@ Falha de segurança em que um invasor consegue acesso ao cookie de sessão de um
 2. O invasor obtém esse cookie através de diferentes vetores como malwares do tipo infostealer, falhas de XSS ou redes WIFI inseguras como redes públicas;
 3. Uma vez que o invasor tem o cookie em mãos, ele injeta esse cookie no próprio navegador e acessa a plataforma como o dono daquela sessão sem precisar de senha ou códigos, pois o sistema acredita que a sessão está validada.
 ### Como se proteger
-Boa parte das recomendações são mais para os usuários do que para a aplicação, tais como:
-- Evitar redes públicas
-- Manter o dispositivo (celular ou computador) atualizados
-- Utilizar navegadores maduros como o Chrome ou Firefox
+O 2FA **não** protege uma sessão já roubada: ele protege o login, e o cookie roubado é um login já feito — o invasor pula essa etapa.
 
-Para os desenvolvedores, o ideal é disponibilizar autenticação em dois fatores (2FA) na aplicação e se possível, utilizar tecnologias modernas de defesa como o **Device Bound Session Credentials (DBSC)** que atrela a sessão ao hardware do dispositivo.
+Além dos cuidados do usuário (evitar redes públicas, manter dispositivo e navegador atualizados), a maior parte da proteção é responsabilidade do desenvolvedor:
+
+| Medida | Vetor | O que faz |
+|---|---|---|
+| Escapar a saída | XSS armazenado | conteúdo vindo de usuário é exibido como texto e não executado — **fecha** a falha |
+| `HttpOnly` | XSS | `document.cookie` não devolve o cookie, o JS não lê. Só **limita o estrago**: o script ainda faz requisições com a sessão, porque o navegador anexa o cookie sozinho |
+| `Secure` | rede insegura | o cookie só vai por HTTPS; sem ele, vai em texto puro numa requisição `http` (ex.: a primeira, antes do redirect) |
+
+Se possível, usar também o **Device Bound Session Credentials (DBSC)**, que atrela a sessão ao hardware do dispositivo.
 
 # Cross-site Scripting
 O XSS é uma vulnerabilidade que permite que códigos maliciosos (JS na maior parte dos casos) seja injetado em aplicações web confiáveis e executado no navegador de outros usuários. Os riscos incluem roubo de cookies de sessão, envio de informações sigilosas para a base do atacante entre outros.

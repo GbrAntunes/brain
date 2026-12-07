@@ -104,3 +104,4 @@ Nas notas desta trilha, incluir a seção **Quando usar / quando não usar / sin
 - [x] [[MCP - Segurança]] — o exemplo da CTE com `DELETE` está ligado à regex errada: ele fura "começa com `SELECT`", não um bloqueio de `DELETE`
 - [ ] [[Dados de homologação]] — anonimização: por que trocar nome, e-mail e CPF não basta se os `id` continuam os mesmos de prod
 - [ ] [[Dados de homologação]] — resetar por dump × por seed: o que se perde com o dump conforme o schema muda
+- [ ] [[Ambiente local com múltiplos repositórios]] — com cliente mobile, o intervalo entre versões não é de minutos: o que muda em quanto tempo o campo antigo precisa conviver (app velho segue instalado)

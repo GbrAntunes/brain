@@ -33,6 +33,6 @@ O `write()` sozinho não garante isso: ele responde pela etapa dele, que é entr
 > Nota rápida — *group commit*: commits que chegam juntos dividem um mesmo `fsync`, e o teto deixa de ser um commit por ida à mídia.
 
 ### Efeito colateral útil
-Como o WAL descreve toda mudança em ordem, ele também serve de base para réplicas e para *point-in-time recovery*: basta a réplica aplicar o mesmo log.
+Como o WAL descreve toda mudança em ordem, ele também serve de base para réplicas e para *point-in-time recovery*: basta a réplica aplicar o mesmo log. Essa cópia pode ser assíncrona (o `COMMIT` responde depois do `fsync` local, sem esperar a réplica) ou síncrona (espera também o ack dela). É essa escolha que define o `E` no [[Teorema PACELC]].
 
 Conceitos relacionados: [[Transaction]], [[Postgresql]]

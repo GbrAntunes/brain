@@ -9,7 +9,7 @@ A pasta **Inbox** serve para notas rápidas sobre o que precisa ser feito
 - [x] [[Níveis de isolamento]] — exemplo de *write skew* (regra sobre várias linhas, ex.: plantão mínimo) e por que `FOR UPDATE` na própria linha e o guard no `WHERE` não cobrem esse caso
 - [x] [[Níveis de isolamento]] — custos do `SERIALIZABLE` além do retry: abortos sob disputa (trabalho refeito) e por que não usá-lo como padrão
 - [x] [[WAL]] — explicar o checkpoint: como o recovery sabe de onde reaplicar
-- [ ] [[WAL]] — replicação síncrona vs assíncrona (commit esperando o ack da réplica) e link pra [[Teorema PACELC]]
+- [x] [[WAL]] — replicação síncrona vs assíncrona (commit esperando o ack da réplica) e link pra [[Teorema PACELC]]
 - [x] [[WAL]] — o custo do `fsync`: latência por commit, e por que o buffer do SO retorna sucesso antes da mídia
 - [ ] [[lost update]] — completar "sistema de versões": o `UPDATE` com a versão no `WHERE`, a checagem de rowcount e o retry relendo
 - [ ] [[lost update]] — no lock pessimista, dizer o que B lê quando a trava é liberada e que `FOR UPDATE` não bloqueia `SELECT` comum
@@ -27,11 +27,11 @@ A pasta **Inbox** serve para notas rápidas sobre o que precisa ser feito
 - [ ] [[teste de unidade]] — como testar unidade que depende de banco/HTTP: stub via injeção de dependência, e a alternativa melhor (extrair a regra pura, I/O na borda). Distinguir stub/mock/fake/spy
 - [ ] criar nota [[Partição de equivalência]] (ou seção em teste caixa preta) — critério de parada: classe de equivalência + análise de valor limite, e por que testar `0.1` e `0.37` não acrescenta nada
 - [ ] [[Postgresql]] — ligar "objeto-relacional" e "estende o SQL" às features que a nota já cita (tipos e funções próprios, outras linguagens), com exemplos concretos (`CREATE TYPE`, `CREATE FUNCTION`, `ON CONFLICT`)
-- [ ] [[Postgresql]] — dizer o que se customiza no [[Teorema PACELC]]: replicação síncrona × assíncrona, e o que cada uma custa
+- [x] [[Postgresql]] — dizer o que se customiza no [[Teorema PACELC]]: replicação síncrona × assíncrona, e o que cada uma custa
 - [ ] [[Índices]] — explicar por que FK precisa de índice próprio se a PK do outro lado já tem: direção do JOIN e lookup repetido uma vez por linha do outro lado (Nested Loop)
 - [ ] [[Índices]] — dizer por que o índice perde em predicado pouco seletivo (ponteiro até a tabela = acesso aleatório × Seq Scan sequencial) e que seletividade é do valor filtrado, não só da coluna
-- [ ] [[Teorema PACELC]] — o exemplo "Postgres = PC/EC" contradiz a regra de que a sigla é da configuração: dizer qual é o padrão de replicação do Postgres e o que se configura pra chegar em EC
-- [ ] [[Teorema PACELC]] — o EL hoje só aparece como "mais rápido": falta o que se perde (leitura atrasada na réplica e commit confirmado que some no failover) e a saída intermediária *read-your-writes*
+- [x] [[Teorema PACELC]] — o exemplo "Postgres = PC/EC" contradiz a regra de que a sigla é da configuração: dizer qual é o padrão de replicação do Postgres e o que se configura pra chegar em EC
+- [x] [[Teorema PACELC]] — o EL hoje só aparece como "mais rápido": falta o que se perde (leitura atrasada na réplica e commit confirmado que some no failover) e a saída intermediária *read-your-writes*
 - [ ] [[Teorema CAP]] — explicar quem continua atendendo numa partição CP (o lado com maioria) e por que clusters usam número ímpar de nós, linkando [[Quórum]]
 - [ ] [[Transaction]] — a regra "chamada externa fora do `BEGIN`" não mostra a forma: como quebrar o fluxo em transações curtas em volta da chamada, e o que acontece se o processo cair entre elas
 - [ ] [[Transaction]] — Consistência diz só "estado válido": falta quem define o que é válido e quem garante (o banco ou a aplicação)
@@ -45,7 +45,7 @@ A pasta **Inbox** serve para notas rápidas sobre o que precisa ser feito
 - [x] criar nota [[MCP - Segurança]] (estudo guiado) — prompt injection via resultado de ferramenta, "tríade letal" (dado privado + conteúdo não confiável + canal de saída), tool poisoning, OAuth nos servidores remotos
 - [ ] criar nota [[MCP - OAuth]] (estudo guiado) — quem é o dono do token em servidor remoto, *confused deputy*, por que o servidor não pode repassar o token do usuário (token passthrough), escopo por usuário via SSO
 - [ ] [[Quórum]] — "garante consistência" sem o mecanismo: sobreposição obrigatória entre o conjunto escrito e o lido, e por que `R + W = N` não basta (conjuntos disjuntos)
-- [ ] [[Quórum]] — no Quorum Commit do Postgres, dizer o que o `ANY k` garante (commit sobrevive ao failover) e o que não garante (leitura em réplica fora do `k` volta desatualizada)
+- [x] [[Quórum]] — no Quorum Commit do Postgres, dizer o que o `ANY k` garante (commit sobrevive ao failover) e o que não garante (leitura em réplica fora do `k` volta desatualizada)
 - [ ] [[Testes de software]] — pirâmide: além do custo de manutenção, os motivos de poucos E2E — feedback lento, teste instável (*flaky*) por depender do ambiente inteiro, e falha que não aponta onde está o problema
 - [ ] [[Testes de software]] — test double: dizer qual nível pega a quebra de contrato que o double esconde (integração com o repositório real) e preencher [[teste de integração]], hoje vazia
 - [ ] [[Testes de software]] — "automatizados são mais caros" sem o trade-off: caro pra escrever, quase grátis por execução — é isso que justifica automatizar a regressão
@@ -95,7 +95,7 @@ Nas notas desta trilha, incluir a seção **Quando usar / quando não usar / sin
 - [ ] criar nota [[Cache no CI]] — reaproveitar dependências e camadas entre builds no Cloud Build
 - [ ] criar nota [[Build do frontend]] — bundling × typecheck: o que cada um custa e como medir qual etapa pesa; config em runtime (as `VITE_*` são embutidas no bundle e quebram o "build once" de [[Configuração por ambiente]])
 - Princípio da trilha: **medir antes de otimizar**, o mesmo raciocínio do [[EXPLAIN ANALYZE]]
-- [ ] [[Postgresql]] — dizer que o padrão é replicação assíncrona (EL sem configurar nada) e corrigir o link `[[MVVC]]` → MVCC
+- [x] [[Postgresql]] — dizer que o padrão é replicação assíncrona (EL sem configurar nada) e corrigir o link `[[MVVC]]` → MVCC
 - [ ] [[MCP - Model Context Protocol]] — primitivas: exemplo de fronteira tool × resource (dado com argumento descoberto no meio da tarefa → tool; contexto fixo como o schema → resource)
 - [ ] [[MCP - Model Context Protocol]] — transporte: desligamento de alguém (stdio = token espalhado em N máquinas, revogar um a um; HTTP + OAuth via SSO = conta desativada corta o acesso) e o que o log do Jira mostra no stdio (dono do token, não se foi humano ou agente)
 - [x] [[B-tree]] — o `ORDER BY` sai de graça: a caminhada nas folhas já entrega na ordem, então o `Sort` some do plano (hash: `Seq Scan` + `Filter` + `Sort`)

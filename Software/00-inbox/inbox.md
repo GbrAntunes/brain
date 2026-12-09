@@ -105,3 +105,8 @@ Nas notas desta trilha, incluir a seção **Quando usar / quando não usar / sin
 - [ ] [[Dados de homologação]] — anonimização: por que trocar nome, e-mail e CPF não basta se os `id` continuam os mesmos de prod
 - [ ] [[Dados de homologação]] — resetar por dump × por seed: o que se perde com o dump conforme o schema muda
 - [ ] [[Ambiente local com múltiplos repositórios]] — com cliente mobile, o intervalo entre versões não é de minutos: o que muda em quanto tempo o campo antigo precisa conviver (app velho segue instalado)
+- [ ] [[Índices]] — corrigir "`BETWEEN` ignora o índice": intervalo é o forte da B-tree; o que decide é a seletividade do intervalo (3 dias × 2 anos), e mencionar data guardada como `text` (ordem de texto quebra o resultado)
+- [ ] escrever nota [[SGBD]] — hoje rasa demais pra revisão; o que um SGBD faz além de guardar dados, ligando com [[Transaction]] e [[Índices]]
+- [ ] escrever nota [[Sistemas distribuídos]] — hoje rasa demais pra revisão; por que distribuir e o que se perde, servindo de hub pra [[Teorema CAP]], [[Teorema PACELC]] e [[Quórum]]
+- [ ] escrever nota [[Security Headers]] — hoje só o título; CSP (`script-src`, `connect-src`) como segunda camada contra XSS, e os demais headers comuns
+- [ ] escrever nota [[teste caixa preta]] — hoje rasa demais pra revisão; o que é, contraste com caixa branca e quando usar

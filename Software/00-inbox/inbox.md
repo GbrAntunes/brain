@@ -110,3 +110,5 @@ Nas notas desta trilha, incluir a seção **Quando usar / quando não usar / sin
 - [ ] escrever nota [[Sistemas distribuídos]] — hoje rasa demais pra revisão; por que distribuir e o que se perde, servindo de hub pra [[Teorema CAP]], [[Teorema PACELC]] e [[Quórum]]
 - [ ] escrever nota [[Security Headers]] — hoje só o título; CSP (`script-src`, `connect-src`) como segunda camada contra XSS, e os demais headers comuns
 - [ ] escrever nota [[teste caixa preta]] — hoje rasa demais pra revisão; o que é, contraste com caixa branca e quando usar
+- [ ] [[Níveis de isolamento]] — regra que depende de uma linha que ainda vai ser inserida (ex.: máximo de reservas por sala): o que o `FOR UPDATE` trava e por que isso não cobre o `INSERT`
+- [ ] [[Níveis de isolamento]] — o exemplo do `READ COMMITTED` está rotulado "read skew / lost update", mas é *lost update*; separar os dois ou tirar o *read skew*
